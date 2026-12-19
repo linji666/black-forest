@@ -18,11 +18,16 @@ function prefix(body, p) {
   return out;
 }
 
+// 每只 svg 自带一块背景 rect（#f6f1ec），合画时会把对方盖掉 —— 去掉
+function stripBg(body) {
+  return body.replace(/<rect\b[^>]*fill="#f6f1ec"[^>]*\/>/g, '');
+}
+
 const catRaw = fs.readFileSync('draw/cat.svg', 'utf8');
 const dogRaw = fs.readFileSync('draw/dog.svg', 'utf8');
 
-const cat = prefix(inner(catRaw), 'cat');
-const dog = prefix(inner(dogRaw), 'dog');
+const cat = prefix(stripBg(inner(catRaw)), 'cat');
+const dog = prefix(stripBg(inner(dogRaw)), 'dog');
 
 const out = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -30 230 180" width="690" height="540">
 <rect x="-10" y="-30" width="230" height="180" fill="#f6f1ec"/>
@@ -31,6 +36,6 @@ const out = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -30 230 180" w
 </svg>`;
 
 fs.writeFileSync('draw/out.svg', out);
-fs.writeFileSync('draw/out2.svg', out);
-fs.writeFileSync('draw/out3.svg', out);
+fs.writeFileSync('draw/out4.svg', out);
+fs.writeFileSync('draw/out5.svg', out);
 console.log('combine ok', out.length);
