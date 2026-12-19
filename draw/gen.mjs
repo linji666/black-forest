@@ -37,7 +37,7 @@ const dogMap = {
 
 const cat = recolor(JSON.parse(fs.readFileSync('studio/templates/小猫1.chibi.json', 'utf8')), catMap);
 cat.title = '呆猫';
-cat.view = { yaw: 20, pitch: 0 };
+cat.view = { yaw: 0, pitch: 0 };
 fs.writeFileSync('draw/cat.chibi.json', JSON.stringify(cat, null, 1));
 
 const dog = recolor(JSON.parse(fs.readFileSync('studio/templates/小狗1.chibi.json', 'utf8')), dogMap);
