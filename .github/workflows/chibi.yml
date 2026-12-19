@@ -1,0 +1,54 @@
+name: chibi
+
+on:
+  push:
+    paths:
+      - 'draw/*.mjs'
+      - 'draw/*.json'
+      - '.github/workflows/chibi.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: clone studio
+        run: git clone --depth 1 https://github.com/ruo-rongyu/ruoruo-chibi-studio.git studio
+
+      - name: gen jsons
+        run: node draw/gen.mjs
+
+      - name: render
+        run: |
+          node studio/scripts/render.mjs draw/cat.chibi.json draw/cat.svg --pastel
+          node studio/scripts/render.mjs draw/dog.chibi.json draw/dog.svg --pastel
+          ls -l draw
+
+      - name: combine
+        run: node draw/combine.mjs
+
+      - name: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: chibi-svg
+          path: |
+            draw/out.svg
+            draw/cat.svg
+            draw/dog.svg
+
+      - name: commit result
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add draw/out.svg draw/cat.svg draw/dog.svg
+          git commit -m "draw: out.svg" || echo "nothing to commit"
+          git push
