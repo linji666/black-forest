@@ -33,6 +33,7 @@ const dogMap = {
   '#525252': '#3f4b63',
   '#baacf5': '#9fc0ff',
   '#f9f9f9': '#edf3ff',
+  '#e6e6e6': '#b8c9e2',
 };
 
 const cat = recolor(JSON.parse(fs.readFileSync('studio/templates/小猫1.chibi.json', 'utf8')), catMap);
