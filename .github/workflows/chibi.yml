@@ -40,17 +40,12 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: chibi-svg
-          path: |
-            draw/out.svg
-            draw/out2.svg
-            draw/out3.svg
-            draw/cat.svg
-            draw/dog.svg
+          path: draw/*.svg
 
       - name: commit result
         run: |
           git config user.name github-actions
           git config user.email actions@github.com
-          git add draw/out.svg draw/out2.svg draw/out3.svg draw/cat.svg draw/dog.svg
-          git commit -m "draw: out.svg" || echo "nothing to commit"
+          git add draw/
+          git commit -m "draw: out" || echo "nothing to commit"
           git push
