@@ -31,4 +31,6 @@ const out = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -30 230 180" w
 </svg>`;
 
 fs.writeFileSync('draw/out.svg', out);
+fs.writeFileSync('draw/out2.svg', out);
+fs.writeFileSync('draw/out3.svg', out);
 console.log('combine ok', out.length);
