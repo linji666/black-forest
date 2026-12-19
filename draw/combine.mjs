@@ -1,9 +1,9 @@
 import fs from 'fs';
 
 function inner(svg) {
-  const i = svg.indexOf('>');
-  const j = svg.lastIndexOf('</svg>');
-  return svg.slice(i + 1, j);
+  const m = svg.match(/<svg\b[^>]*>([\s\S]*)<\/svg>/);
+  if (!m) throw new Error('not an svg');
+  return m[1];
 }
 
 function prefix(body, p) {
