@@ -32,10 +32,9 @@ const dog = prefix(stripBg(inner(dogRaw)), 'dog');
 const out = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -30 230 180" width="690" height="540">
 <rect x="-10" y="-30" width="230" height="180" fill="#f6f1ec"/>
 <g transform="translate(0,10)">${cat}</g>
-<g transform="translate(96,14)">${dog}</g>
+<g transform="translate(96,10)">${dog}</g>
 </svg>`;
 
 fs.writeFileSync('draw/out.svg', out);
-fs.writeFileSync('draw/out4.svg', out);
-fs.writeFileSync('draw/out5.svg', out);
+fs.writeFileSync('draw/out6.svg', out);
 console.log('combine ok', out.length);
